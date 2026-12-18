@@ -76,6 +76,26 @@ describe("Precision Ink-on-Rice-Paper QR Courtyard", () => {
     expect(elevatedRoofVerts).toBeGreaterThan(80);
 
     disposeGeneratedModel(model);
+
+    // Verify the QR-sliced Plum Blossom Tree also matches darkCount 1-to-1 with elevated canopy domes
+    const treeModel = buildQrSceneModel(matrix, { themeId: "tree" });
+    const treeNormals = treeModel.qrDarkMesh.geometry.getAttribute("normal");
+    const treePositions = treeModel.qrDarkMesh.geometry.getAttribute("position");
+    let treeTopVerts = 0;
+    let treeElevatedVerts = 0;
+    for (let i = 0; i < treeNormals.count; i++) {
+      if (treeNormals.getY(i) > 0.1) {
+        treeTopVerts += 1;
+        if (treePositions.getY(i) > treeModel.bounds.baseHeight + 4.5) {
+          treeElevatedVerts += 1;
+        }
+      }
+    }
+    expect(treeTopVerts / 4).toBe(darkCount);
+    expect(treeModel.preservesOverheadQrGeometry).toBe(true);
+    expect(treeElevatedVerts).toBeGreaterThan(80);
+
+    disposeGeneratedModel(treeModel);
   });
 
   it("toggles cleanly between full 3D riverside mode and calibrated Ink-on-Rice-Paper QR mode", () => {
