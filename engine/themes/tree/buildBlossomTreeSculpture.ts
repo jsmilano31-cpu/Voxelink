@@ -223,12 +223,13 @@ export function buildBlossomTreeSculpture(params: {
   // Painterly blossom cloud sides/undersides + mossy stones + bark skirt (hidden in locked QR View for zero MSAA bleed)
   const blossomSidesBuilder = new QuadGeometryBuilder(true);
 
-  // Rich low-luminance plum/berry-ink tones for 3D canopy tops (swapped to pure #161D22 ink in QR View)
+  // Rich deep plum-ink tones for 3D canopy tops so sunlit bird's-eye orbit stays crisp
+  // (swapped to pure #11161A unlit ink in calibrated QR View for >17:1 contrast)
   const topCanopyPalette = [
-    new THREE.Color("#6D263A"),
-    new THREE.Color("#7D3046"),
-    new THREE.Color("#5D1F32"),
-    new THREE.Color("#88374E"),
+    new THREE.Color("#4F1929"),
+    new THREE.Color("#5E2032"),
+    new THREE.Color("#421422"),
+    new THREE.Color("#692639"),
   ];
 
   // Painterly Song-dynasty blush/rose/ivory hues on vertical sides & scalloped undersides

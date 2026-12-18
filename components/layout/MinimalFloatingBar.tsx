@@ -122,14 +122,23 @@ export function MinimalFloatingBar() {
                 ? validationResult?.error ?? "QR decode failed"
                 : "Checking QR"
           }
-          className={`h-2 w-2 shrink-0 rounded-full transition-colors ${
-            validationStatus === "valid"
-              ? "bg-emerald-600"
-              : validationStatus === "invalid"
-                ? "bg-rose-600"
-                : "bg-stone-400"
-          }`}
-        />
+          className="flex shrink-0 items-center gap-1.5"
+        >
+          <span
+            className={`h-2 w-2 rounded-full transition-colors ${
+              validationStatus === "valid"
+                ? "bg-emerald-600"
+                : validationStatus === "invalid"
+                  ? "bg-rose-600"
+                  : "bg-stone-400"
+            }`}
+          />
+          {isQrView && validationStatus === "valid" && (
+            <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-wide text-emerald-700 sm:inline">
+              Scan Ready
+            </span>
+          )}
+        </span>
 
         <input
           type="text"

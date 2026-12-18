@@ -84,27 +84,83 @@ function rasterizeOverheadQrCourtyard(
   return { data, width, height };
 }
 
+/**
+ * Simulates photographing a monitor screen with a smartphone camera:
+ * applies a 3×3 optical blur + contrast compression / screen glare lift.
+ */
+function simulatePhoneCameraCapture(img: {
+  data: Uint8ClampedArray;
+  width: number;
+  height: number;
+}): { data: Uint8ClampedArray; width: number; height: number } {
+  const { data, width, height } = img;
+  const out = new Uint8ClampedArray(data.length);
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let count = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= height) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          if (nx < 0 || nx >= width) continue;
+          const sIdx = (ny * width + nx) * 4;
+          r += data[sIdx];
+          g += data[sIdx + 1];
+          b += data[sIdx + 2];
+          count += 1;
+        }
+      }
+      // Compress contrast slightly and add subtle monitor glare lift (+22 floor)
+      const dIdx = (y * width + x) * 4;
+      out[dIdx] = Math.min(255, Math.round((r / count) * 0.82 + 22));
+      out[dIdx + 1] = Math.min(255, Math.round((g / count) * 0.82 + 22));
+      out[dIdx + 2] = Math.min(255, Math.round((b / count) * 0.82 + 22));
+      out[dIdx + 3] = 255;
+    }
+  }
+  return { data: out, width, height };
+}
+
 describe("Pagoda & Plum Blossom Tree themes, jsQR scan & GLB export", () => {
   it("registers both Pagoda and Blossom Tree themes and verifies overhead jsQR scannability", () => {
     const themes = listQrThemes();
     expect(themes.map((t) => t.id)).toEqual(["pagoda", "tree"]);
 
-    const payload = "https://voxelink.studio/riverside-tea";
-    const matrix = createQrMatrix(payload, { quietZone: 4 });
+    const payloads = [
+      "VOXELINK",
+      "https://voxelink.studio/riverside-tea",
+      "https://voxelink.studio/riverside?theme=pagoda&mode=qr&verify=long-url-version5-test",
+    ];
 
-    for (const theme of themes) {
-      const model = buildQrSceneModel(matrix, { themeId: theme.id });
+    for (const payload of payloads) {
+      const matrix = createQrMatrix(payload, { quietZone: 4 });
+      for (const theme of themes) {
+        const model = buildQrSceneModel(matrix, { themeId: theme.id });
 
-      expect(model.themeId).toBe(theme.id);
-      expect(model.sculptureLayer.children.length).toBeGreaterThan(0);
-      expect(model.bounds.height).toBeGreaterThan(10);
+        expect(model.themeId).toBe(theme.id);
+        expect(model.preservesOverheadQrGeometry).toBe(true);
+        expect(model.sculptureLayer.children.length).toBeGreaterThan(0);
+        expect(model.bounds.height).toBeGreaterThan(10);
 
-      const overhead = rasterizeOverheadQrCourtyard(model, 10);
-      const result = validateQrRgbaBuffer(overhead, payload);
-      expect(result.valid).toBe(true);
-      expect(result.decodedText).toBe(payload);
+        // 1. Verify exact crisp overhead capture
+        const overhead = rasterizeOverheadQrCourtyard(model, 10);
+        const crispResult = validateQrRgbaBuffer(overhead, payload);
+        expect(crispResult.valid).toBe(true);
+        expect(crispResult.decodedText).toBe(payload);
 
-      disposeGeneratedModel(model);
+        // 2. Verify degraded phone-camera photo (blur + screen glare) STILL decodes cleanly!
+        const phonePhoto = simulatePhoneCameraCapture(overhead);
+        const phoneResult = validateQrRgbaBuffer(phonePhoto, payload);
+        expect(phoneResult.valid).toBe(true);
+        expect(phoneResult.decodedText).toBe(payload);
+
+        disposeGeneratedModel(model);
+      }
     }
   });
 

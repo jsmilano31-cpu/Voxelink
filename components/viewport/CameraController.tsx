@@ -43,10 +43,21 @@ export function CameraController({
   );
 
   const aspect = size.height > 0 ? size.width / size.height : 1;
-  const orthoFrustum = useMemo(
-    () => computeQrOrthographicFrustum(bounds, aspect, 1.24),
-    [bounds, aspect],
-  );
+  const orthoFrustum = useMemo(() => {
+    const base = computeQrOrthographicFrustum(bounds, aspect, 1.42);
+    // Nudge camera target slightly south (+Z) so the full QR + quiet zone sits
+    // cleanly above the bottom floating capsule even on compact laptop screens.
+    const zOffset = bounds.depth * 0.045;
+    return {
+      ...base,
+      position: [base.position[0], base.position[1], zOffset] as [
+        number,
+        number,
+        number,
+      ],
+      target: [0, 0, zOffset] as [number, number, number],
+    };
+  }, [bounds, aspect]);
 
   const goalPos = useMemo(() => new THREE.Vector3(), []);
   const goalTarget = useMemo(() => new THREE.Vector3(), []);

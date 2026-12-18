@@ -27,12 +27,12 @@ describe("Precision Ink-on-Rice-Paper QR Courtyard", () => {
     expect(getModuleWorldPosition(28, 28, size, 1)).toEqual({ x: 14, z: 14 });
   });
 
-  it("enforces >14:1 WCAG contrast ratio between Chinese Ink (#161D22) and Xuan Rice Paper (#FAF7F0)", () => {
+  it("enforces >17:1 WCAG contrast ratio between Chinese Ink (#11161A) and Xuan Rice Paper (#FAF8F2)", () => {
     const lInk = relativeLuminance(QR_INK_HEX);
     const lPaper = relativeLuminance(QR_PAPER_HEX);
     const contrastRatio = (lPaper + 0.05) / (lInk + 0.05);
 
-    expect(contrastRatio).toBeGreaterThan(14);
+    expect(contrastRatio).toBeGreaterThan(17);
   });
 
   it("emits exact dark QR top quads matching matrix dark count and full courtyard floor", () => {

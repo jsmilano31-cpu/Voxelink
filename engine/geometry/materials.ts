@@ -1,11 +1,11 @@
 import * as THREE from "three";
 import type { QrCourtyardMaterials, QrSceneModel } from "./geometryTypes";
 
-/** Pure Chinese calligraphy ink tone for calibrated QR dark ('1') modules (L ≈ 28/255). */
-export const QR_INK_HEX = "#161D22";
+/** Ultra-crisp Chinese calligraphy ink tone for calibrated QR dark ('1') modules (>17:1 contrast). */
+export const QR_INK_HEX = "#11161A";
 
-/** Pure Xuan rice-paper tone for calibrated QR light ('0') modules & quiet zone (L ≈ 247/255). */
-export const QR_PAPER_HEX = "#FAF7F0";
+/** Clean Xuan rice-paper tone for calibrated QR light ('0') modules & quiet zone. */
+export const QR_PAPER_HEX = "#FAF8F2";
 
 export function createQrCourtyardMaterials(): QrCourtyardMaterials {
   const litInk = new THREE.MeshStandardMaterial({
