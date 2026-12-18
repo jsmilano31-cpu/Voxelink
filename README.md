@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VOXELINK — Riverside 3D QR Studio
 
-## Getting Started
+Interactive browser-based 3D QR sculpture experience set in a serene **Song-Dynasty Ink-Wash Dawn (水墨晨雾)** riverside scene, built with Next.js (App Router), TypeScript, Tailwind CSS, Three.js, React Three Fiber, Zustand, Zod, `qrcode`, and `jsQR`.
 
-First, run the development server:
+## Features
+
+- **Two Procedural Sculptural Themes (No Blocky Creatures):**
+  - **Riverside Tea Pagoda (水榭茶亭):** Multi-tiered octagonal Chinese pavilion with curved upturned flying eaves (`飞檐`), vermilion timber columns, warm glowing paper lattice windows, hanging red silk lanterns, gilded bronze spire, and an interior tea setting.
+  - **Ancient Plum Blossom Tree (梅花古树):** Procedural recursive curved dark-bark trunk & boughs crowned with ~800 instanced faceted plum blossoms and a quiet stone garden tea table.
+- **Smooth 3D → Ink-on-Rice-Paper QR Reveal:**
+  - Clicking **QR** smoothly glides the camera overhead and gracefully folds tall architectural eaves / canopy away to reveal a razor-sharp **Chinese Ink (`#161D22`) on Xuan Rice Paper (`#FAF7F0`)** QR courtyard (**> 14.5 : 1 contrast ratio**), verified live at multiple resolutions (`8×` and `16×`) via `jsQR`.
+- **Song-Dynasty Ink-Wash Wuxia Riverside Atmosphere:**
+  - Custom GLSL dawn mist sky dome, 3 layered Guilin/Huangshan karst ink-wash mountain ranges, gently rippling celadon-jade river shader, distant misty cliffside pagoda silhouette, cantilevered wooden riverside tea dock with rising tea steam wisps, swaying bamboo, and drifting plum petals.
+- **Exports:** Binary `.GLB` (glTF 2.0 3D sculpture), verified high-res calibrated Scannable QR `.PNG` (`>= 1024px`), and `1280×960` 3D Scene `.PNG`.
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
